@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Secure Transfer{% endblock %}
+
+{% block content %}
+<h3 class="mb-3">🔐 Secure Money Transfer (CSRF Protected)</h3>
+
+<p>
+    <strong>Current Balance:</strong>
+    <span class="badge bg-primary">${{ balance }}</span>
+</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Recipient Username</label>
+        <input type="text" name="recipient" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Amount</label>
+        <input type="number" name="amount" class="form-control" required>
+    </div>
+
+    <button class="btn btn-success">Transfer (Secure)</button>
+</form>
+
+{% if message %}
+<div class="alert alert-success mt-3">{{ message }}</div>
+{% endif %}
+{% endblock %}

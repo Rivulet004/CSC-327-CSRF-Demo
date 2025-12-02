@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Insecure Transfer{% endblock %}
+
+{% block content %}
+<h3 class="mb-3">💸 Insecure Money Transfer (CSRF Vulnerable)</h3>
+
+<p class="text-danger">
+    This form <strong>does NOT</strong> use a CSRF token — it is intentionally vulnerable.
+</p>
+
+<p>
+    <strong>Current Balance:</strong>
+    <span class="badge bg-danger">${{ balance }}</span>
+</p>
+
+<form method="POST">
+    <!-- NO CSRF TOKEN — intentionally vulnerable -->
+
+    <div class="mb-3">
+        <label class="form-label">Recipient Username</label>
+        <input type="text" name="recipient" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Amount</label>
+        <input type="number" name="amount" class="form-control" required>
+    </div>
+
+    <button class="btn btn-danger">Transfer (Insecure)</button>
+</form>
+
+{% if message %}
+<div class="alert alert-warning mt-3">{{ message }}</div>
+{% endif %}
+{% endblock %}
