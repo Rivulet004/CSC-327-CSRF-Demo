@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Welcome, {{ user.username }}!</h3>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Account Balance: ${{ account.balance }}</h5>
+                    <p class="card-text">Choose an action from below:</p>
+
+                    <div class="d-grid gap-3">
+                        <a href="{% url 'transfer_secure' %}" class="btn btn-success btn-lg">
+                            Make a Secure Transfer
+                        </a>
+                        <a href="{% url 'transfer_insecure' %}" class="btn btn-danger btn-lg">
+                            Test Insecure Transfer (CSRF Vulnerable)
+                        </a>
+                        <a href="{% url 'logout' %}" class="btn btn-secondary btn-lg">
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

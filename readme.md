@@ -184,10 +184,3 @@ csrf_demo/
 
 ---
 
-## References
-
-1. [Django CSRF Documentation](https://docs.djangoproject.com/en/5.2/ref/csrf/)
-2. [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
-3. [CSRF Demo GitHub Example](https://github.com/AdrS/csrf-demo)
-
----

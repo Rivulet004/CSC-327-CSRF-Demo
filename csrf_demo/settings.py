@@ -118,6 +118,7 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 LOGIN_URL = "/login/"
+CSRF_FAILURE_VIEW = "bank.views.csrf_failure_view"
 
 
 # Default primary key field type

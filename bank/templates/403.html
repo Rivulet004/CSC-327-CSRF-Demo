@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="text-center">
+
+        <h1 class="display-4 text-danger fw-bold">403 – Action Blocked</h1>
+        <p class="lead mt-3">
+            This request was blocked for your security.  
+            It looks like the action you attempted did not come from a trusted source.
+        </p>
+
+        <div class="alert alert-warning mt-4" style="max-width: 450px; margin: auto;">
+            <strong>Why did this happen?</strong><br>
+            Django detected a suspicious request — usually caused by a 
+            <strong>CSRF attack (Cross‑Site Request Forgery)</strong>.
+        </div>
+
+        <a href="/" class="btn btn-primary btn-lg mt-4">
+            Return to Home Page
+        </a>
+    </div>
+</div>
+{% endblock %}

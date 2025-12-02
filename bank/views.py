@@ -6,6 +6,11 @@ from django.views.decorators.csrf import csrf_exempt
 from django.http import HttpResponseForbidden
 from .models import Account
 
+@login_required
+def home_view(request):
+    account = Account.objects.get(user=request.user)
+    return render(request, "home.html", {"account": account})
+
 
 def signup_view(request):
     error = None
@@ -45,7 +50,7 @@ def login_view(request):
         user = authenticate(request, username=username, password=password)
         if user is not None:
             login(request, user)
-            return redirect("transfer_insecure")  # or your dashboard
+            return redirect("home")
         else:
             error = "Invalid credentials"
 
@@ -58,7 +63,6 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return redirect("login")
-
 
 
 
@@ -135,4 +139,9 @@ def transfer_insecure(request):
         "balance": account.balance,
         "message": message,
     })
+
+
+
+def csrf_failure_view(request, reason=""):
+    return render(request, "403.html", status=403)
 
